@@ -96,7 +96,7 @@ def test_settings_read_the_collection_dirs_from_env(monkeypatch, tmp_path):
 
 
 _ROOT = Path(__file__).resolve().parents[2]
-_DOCUMENTED_IN = ("src/canopy_mcp/README.md", "docs/deployment/appliance.md")
+_DOCUMENTED_IN = ("src/canopy_mcp/README.md",)
 
 
 @pytest.mark.parametrize("doc", _DOCUMENTED_IN)

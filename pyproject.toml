@@ -9,7 +9,7 @@ dependencies = [
     # pieces from it: the contracts, the color scheme, logging and the offline
     # formula validator. The name `canopy` on PyPI is an unrelated project, so
     # canopy comes from git. The pin is the commit canopy_mcp was built on.
-    "canopy @ git+https://github.com/slaclab/canopy.git@466cbe11f4d8a74c343aeacd4e060a88936bebda",
+    "canopy @ git+https://github.com/als-apg/canopy-osprey-mirror-canopy.git@3e7a99d60498cb31505f0c750b241e6df31e69be",
     # The WebSocket relays' task groups (forward.py).
     "anyio>=4",
     "fastmcp>=3.4.4",

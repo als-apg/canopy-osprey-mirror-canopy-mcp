@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -154,8 +154,8 @@ wheels = [
 
 [[package]]
 name = "canopy"
-version = "0.0.2.dev283+g466cbe11f"
-source = { git = "https://github.com/slaclab/canopy.git?rev=466cbe11f4d8a74c343aeacd4e060a88936bebda#466cbe11f4d8a74c343aeacd4e060a88936bebda" }
+version = "0.0.2.dev521+g3e7a99d60"
+source = { git = "https://github.com/als-apg/canopy-osprey-mirror-canopy.git?rev=3e7a99d60498cb31505f0c750b241e6df31e69be#3e7a99d60498cb31505f0c750b241e6df31e69be" }
 dependencies = [
     { name = "aioca" },
     { name = "asteval" },
@@ -224,7 +224,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "anyio", specifier = ">=4" },
-    { name = "canopy", git = "https://github.com/slaclab/canopy.git?rev=466cbe11f4d8a74c343aeacd4e060a88936bebda" },
+    { name = "canopy", git = "https://github.com/als-apg/canopy-osprey-mirror-canopy.git?rev=3e7a99d60498cb31505f0c750b241e6df31e69be" },
     { name = "fastmcp", specifier = ">=3.4.4" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "jsonschema", specifier = ">=4.21,<5" },

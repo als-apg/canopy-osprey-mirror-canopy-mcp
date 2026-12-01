@@ -36,6 +36,7 @@ from canopy_mcp.store import (
 )
 from canopy_mcp.config import Settings
 from canopy_mcp.validate import TOOL_IDS
+from canopy_mcp.navigation import NavigationFile
 from canopy.contracts.health import (
     DATA_DEGRADED,
     DATA_UNAVAILABLE,
@@ -384,11 +385,21 @@ def build_routes(settings: Settings, store: DraftStore, library: DraftStore | No
             headers={"Cache-Control": NO_CACHE, "Access-Control-Allow-Origin": "*"},
         )
 
+    # The library's own ordering of its screens, when its root holds a valid ``navigation.json``.
+    navigation = NavigationFile(library.root) if library is not None else None
+
     async def manifest(request: Request) -> Response:
-        """The drafts, then the library's screens as ``{id, category: "library", path: "library/screens/..."}``."""
+        """The drafts, then the library's screens as ``{id, category: "library", path: "library/screens/..."}``.
+
+        A library whose root holds a valid ``navigation.json`` adds it as ``navigation``
+        (``canopy_mcp.navigation``); the key is absent otherwise.
+        """
         listing = store.manifest()
         if library is not None:
             listing = {"screens": [*listing["screens"], *library.manifest()["screens"]]}
+            ordered = navigation.read()
+            if ordered is not None:
+                listing["navigation"] = ordered
         body = json.dumps(listing, ensure_ascii=False).encode("utf-8")
         rev = hashlib.sha256(body).hexdigest()
         return _revved(request, rev, lambda: Response(body, media_type="application/json"))

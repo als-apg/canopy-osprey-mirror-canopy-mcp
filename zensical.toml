@@ -9,6 +9,9 @@ repo_url = "https://github.com/slaclab/canopy-mcp"
 
 nav = [
   { "Home" = "index.md" },
+  { "Deployment" = [
+    { "Appliance mode" = "deployment/appliance.md" },
+  ] },
   { "How To" = [
     { "Overview" = "how_to/index.md" },
     { "Panel-builder skill" = "how_to/panel_builder_skill.md" },

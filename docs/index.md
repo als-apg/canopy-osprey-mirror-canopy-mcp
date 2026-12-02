@@ -12,5 +12,7 @@ screens, the saved views and, when enabled, the workspace routes.
 
 The server's switches, tools and routes are described in the package README,
 [`src/canopy_mcp/README.md`](https://github.com/slaclab/canopy-mcp/blob/main/src/canopy_mcp/README.md).
+[Appliance mode](deployment/appliance.md) describes running one canopy-mcp per
+user beside a small Canopy backend, and every switch the server reads.
 The how-to pages cover the panel-builder skill, the library report, asking for
 a screen to be added to the shared library, and collections.
